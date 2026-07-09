@@ -1,0 +1,28 @@
+#Pulling an base image from docker hub repo!
+FROM node:20-alpine
+# Creatig an base folder for our app! inside the container to store our app files!
+WORKDIR /app
+#Copying the package .json and package-lock.json files to the container!
+COPY package*.json ./
+#Installing the dependencies inside the container!
+RUN npm install
+#Copying the rest of the app files to the container!
+COPY . .  
+# OR  #COPY . /app
+#Exposing the port to the outside world!
+EXPOSE 5173
+#Running the command to start the app!
+# Start the dev server and explicitly expose it to the network
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+
+# build the image
+# docker build -t my-app .
+# run the container
+# docker run -p 5173:5173 my-app
+# login to docker hub
+# docker login
+# push the image to docker hub
+# docker tag my-app your-dockerhub-username/my-app:latest
+# docker push your-dockerhub-username/my-app:latest
+# pull the image from docker hub
+# docker pull your-dockerhub-username/my-app:latest
